@@ -655,11 +655,13 @@ def set_item_card_ex(obj: unreal.UObject, args: unreal.WrappedStruct, ret, func:
             location_id = loc_name_to_id[location_name] if inv_item.ItemName.startswith("AP Check:") else get_gear_loc_id(inv_item)
             item_data = blg.settings["location_data"][str(location_id)]
             color = {
-                1: "4444FF",
-                2: "AAAAFF",
-                3: "FFFFFF",
-                4: "FF3333"
-            }.get(item_data.get("item_type", 3), "FFFFFF")
+                #Colors extracted from AP main, NetUtils.py 
+                #TODO move into reusable location as dict[int, str]
+                1: "AF99EF", #AP Plum (Progression / Advancment)
+                2: "6D8BE8", #AP Slateblue (Useful)
+                3: "00EEEE", #AP Cyan (Filler)
+                4: "FA8072" #AP Salmon (Trap)
+            }.get(item_data.get("item_type", 3), "00EEEE")
             if item_data["player_id"] == -1:
                 fun_stats += f"<font size='22'>Your </font><font size='22' color='#{color}'>{item_data["item_name"]}</font>\n\n"
             else:
