@@ -201,7 +201,10 @@ def handle_item_received(item_and_player_id, is_init=False):
 
     if did_receive_simple:
         write_to_file(item_and_player_id)
-        show_chat_message(f"Received: {item_name} from: {blg.settings["player_names"][str(player_id)]}")
+        if player_id == -1:
+            show_chat_message(f"Found your: {item_name}")
+        else:
+            show_chat_message(f"Received: {item_name} from: {blg.settings["player_names"][str(player_id)]}")
         return True
 
     print("receiving " + str(item_id))
