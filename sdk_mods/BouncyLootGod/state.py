@@ -135,7 +135,7 @@ class BLGGlobals:
     def calc_skill_points_allowed(self):
         id1 = item_name_to_id["3 Skill Points"]
         id2 = item_name_to_id["3 Skill Points (p)"]
-        return 3 * (self.game_items_received.get(id1, 0) + self.game_items_received.get(id2, {"count":0})["count"])
+        return 3 * (self.game_items_received.get(id1, {"count":0})["count"] + self.game_items_received.get(id2, {"count":0})["count"])
 
     def disconnect_socket(self):
         if self is None:
