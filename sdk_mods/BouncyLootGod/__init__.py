@@ -178,7 +178,9 @@ def handle_item_received(item_and_player_id, is_init=False):
     #Track item_id and player id so we can correctly display who sent what in the event 2 players send the same item
     #TODO: handle "YOU" type
     item = blg.game_items_received.get(item_id, {"count":0})
-    blg.game_items_received[item_id] = {"count": item["count"] + 1, player_id: item.get(player_id, 0) + 1}
+    item["count"] += 1
+    item[player_id] = item.get(player_id, 0) + 1
+    blg.game_items_received[item_id] = item
     item_name = item_id_to_name.get(item_id)
     did_receive_simple = True
     if item_id == item_name_to_id["3 Skill Points"]:
