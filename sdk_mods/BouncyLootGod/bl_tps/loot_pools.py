@@ -376,7 +376,39 @@ individual_receivables_dict = {
     "Boxxy Gunn": "GD_Petunia_Weapons.SMGs.SMG_Tediore_3_Boxxy",
     "Plunkett": "GD_Petunia_Weapons.Snipers.Sniper_Jakobs_3_Plunkett",
 }
-
+class_mods_per_class = {
+    "CharClass_Prototype_Common" : ["Pool_ClassMod_Prototype_01_Common", "Pool_Pet_ClassMod_Prototype_01_Common"],
+    "CharClass_Prototype_Uncommon" : ["Pool_ClassMod_Prototype_02_Uncommon", "Pool_Pet_ClassMod_Prototype_02_Uncommon"],
+    "CharClass_Prototype_Rare" : ["Pool_ClassMod_Prototype_03_Rare", "Pool_Pet_ClassMod_Prototype_03_Rare"],
+    "CharClass_Prototype_VeryRare" : ["Pool_ClassMod_Prototype_04_VeryRare", "Pool_Pet_ClassMod_Prototype_04_VeryRare"],
+    "CharClass_Prototype_Legendary" : ["Pool_ClassMod_Prototype_05_Legendary", "Pool_ClassMod_Prototype_06_EridianVanquisher", "Pool_Pet_ClassMod_Prototype_07_Chronicler"],
+    "CharClass_Enforcer_Common" : ["Pool_ClassMod_Enforcer_01_Common", "Pool_Pet_ClassMod_Enforcer_01_Common"],
+    "CharClass_Enforcer_Uncommon" : ["Pool_ClassMod_Enforcer_02_Uncommon", "Pool_Pet_ClassMod_Enforcer_02_Uncommon"],
+    "CharClass_Enforcer_Rare" : ["Pool_ClassMod_Enforcer_03_Rare", "Pool_Pet_ClassMod_Enforcer_03_Rare"],
+    "CharClass_Enforcer_VeryRare" : ["Pool_ClassMod_Enforcer_04_VeryRare", "Pool_Pet_ClassMod_Enforcer_04_VeryRare"],
+    "CharClass_Enforcer_Legendary" : ["Pool_ClassMod_Enforcer_05_Legendary", "Pool_ClassMod_Enforcer_06_EridianVanquisher", "Pool_Pet_ClassMod_Enforcer_07_Chronicler"],
+    "CharClass_Gladiator_Common" : ["Pool_ClassMod_Gladiator_01_Common", "Pool_Pet_ClassMod_Gladiator_01_Common"],
+    "CharClass_Gladiator_Uncommon" : ["Pool_ClassMod_Gladiator_02_Uncommon", "Pool_Pet_ClassMod_Gladiator_02_Uncommon"],
+    "CharClass_Gladiator_Rare" : ["Pool_ClassMod_Gladiator_03_Rare", "Pool_Pet_ClassMod_Gladiator_03_Rare"],
+    "CharClass_Gladiator_VeryRare" : ["Pool_ClassMod_Gladiator_04_VeryRare", "Pool_Pet_ClassMod_Gladiator_04_VeryRare"],
+    "CharClass_Gladiator_Legendary" : ["Pool_ClassMod_Gladiator_05_Legendary", "Pool_ClassMod_Gladiator_06_EridianVanquisher", "Pool_Pet_ClassMod_Gladiator_07_Chronicler"],
+    "CharClass_Lawbringer_Common" : ["Pool_ClassMod_Lawbringer_01_Common", "Pool_Pet_ClassMod_Lawbringer_01_Common"],
+    "CharClass_Lawbringer_Uncommon" : ["Pool_ClassMod_Lawbringer_02_Uncommon", "Pool_Pet_ClassMod_Lawbringer_02_Uncommon"],
+    "CharClass_Lawbringer_Rare" : ["Pool_ClassMod_Lawbringer_03_Rare", "Pool_Pet_ClassMod_Lawbringer_03_Rare"],
+    "CharClass_Lawbringer_VeryRare" : ["Pool_ClassMod_Lawbringer_04_VeryRare", "Pool_Pet_ClassMod_Lawbringer_04_VeryRare"],
+    "CharClass_Lawbringer_Legendary" : ["Pool_ClassMod_Lawbringer_05_Legendary", "Pool_ClassMod_Lawbringer_06_EridianVanquisher", "Pool_Pet_ClassMod_Lawbringer_07_Chronicler"],
+    "CharClass_Baroness_Common" : ["Pool_ClassMod_Baroness_01_Common", "Pool_Pet_ClassMod_Baroness_01_Common"],
+    "CharClass_Baroness_Uncommon" : ["Pool_ClassMod_Baroness_02_Uncommon", "Pool_Pet_ClassMod_Baroness_02_Uncommon"],
+    "CharClass_Baroness_Rare" : ["Pool_ClassMod_Baroness_03_Rare", "Pool_Pet_ClassMod_Baroness_03_Rare"],
+    "CharClass_Baroness_VeryRare" : ["Pool_ClassMod_Baroness_04_VeryRare", "Pool_Pet_ClassMod_Baroness_04_VeryRare"],
+    "CharClass_Baroness_Legendary" : ["Pool_ClassMod_Baroness_05_Legendary", "Pool_ClassMod_Baroness_06_EridianVanquisher", "Pool_ClassMod_Baroness_07_ChroniclerOfElpis"],
+    #Doppelganger is lowercase in the playerclass definition
+    "charclass_doppelganger_Common" : ["Pool_ClassMod_Doppelganger_01_Common", "Pool_Pet_ClassMod_Doppel_01_Common"],
+    "charclass_doppelganger_Uncommon" : ["Pool_ClassMod_Doppelganger_02_Uncommon", "Pool_Pet_ClassMod_Doppel_02_Uncommon"],
+    "charclass_doppelganger_Rare" : ["Pool_ClassMod_Doppelganger_03_Rare", "Pool_Pet_ClassMod_Doppel_03_Rare"],
+    "charclass_doppelganger_VeryRare" : ["Pool_ClassMod_Doppelganger_04_VeryRare", "Pool_Pet_ClassMod_Doppel_04_VeryRare"],
+    "charclass_doppelganger_Legendary" : ["Pool_ClassMod_Doppelganger_05_Legendary", "Pool_ClassMod_Doppelganger_06_EridianVanquisher", "Pool_Pet_ClassMod_Doppel_07_Chronicler"],
+}
 def get_item_pool_from_gear_kind(gear_kind):
     match gear_kind:
         # Shield
@@ -447,27 +479,24 @@ def get_item_pool_from_gear_kind(gear_kind):
 
         # ClassMod
         case "Common ClassMod":
-            # return (unrealsdk.find_object("ItemPoolDefinition", "GD_Itempools.ClassModPools.Pool_ClassMod_01_Common"), [])
-            return create_modified_item_pool(base_pool="GD_Itempools.ClassModPools.Pool_ClassMod_01_Common", uniform_probability=False)
+            return create_modified_item_pool("BLGCommonClassMods",
+                pool_names=[class_mods_per_class[f"{pc.PlayerClass.Name}_Common"] for pc in unrealsdk.find_all("WillowPlayerController") if pc.Name != "Default__WillowPlayerController"],
+            )
         case "Uncommon ClassMod":
-            return create_modified_item_pool(base_pool="GD_Itempools.ClassModPools.Pool_ClassMod_02_Uncommon", uniform_probability=False)
+            return create_modified_item_pool("BLGUncommonClassMods",
+                pool_names=[class_mods_per_class[f"{pc.PlayerClass.Name}_Uncommon"] for pc in unrealsdk.find_all("WillowPlayerController") if pc.Name != "Default__WillowPlayerController"],
+            )
         case "Rare ClassMod":
-            # TODO: tina classmods rarity ex... GD_Aster_ItemGrades.ClassMods.BalDef_ClassMod_Aster_Assassin > RuntimePartListCollection > AlphaPartData > Rarity > BaseValueAttribute
-            return create_modified_item_pool(base_pool="GD_Itempools.ClassModPools.Pool_ClassMod_04_Rare", uniform_probability=False)
+            return create_modified_item_pool("BLGRareClassMods",
+                pool_names=[class_mods_per_class[f"{pc.PlayerClass.Name}_Rare"] for pc in unrealsdk.find_all("WillowPlayerController") if pc.Name != "Default__WillowPlayerController"],
+            )
         case "VeryRare ClassMod":
-            # TODO: tina classmods
-            return create_modified_item_pool(base_pool="GD_Itempools.ClassModPools.Pool_ClassMod_05_VeryRare", uniform_probability=False)
+            return create_modified_item_pool("BLGVeryRareClassMods",
+                pool_names=[class_mods_per_class[f"{pc.PlayerClass.Name}_VeryRare"] for pc in unrealsdk.find_all("WillowPlayerController") if pc.Name != "Default__WillowPlayerController"],
+            )
         case "Legendary ClassMod":
             return create_modified_item_pool("BLGLegendaryClassMods",
-                inv_bal_def_names=[
-                    # "GD_Lobelia_ItemGrades.ClassMods.BalDef_ClassMod_Lobelia_Soldier_05_Legendary",
-                ],
-                pool_names=[
-                    'GD_Itempools.ClassModPools.Pool_ClassMod_06_Legendary',
-                    'GD_Itempools.ClassModPools.Pool_ClassMod_06_EridianVanquisher',
-                    'GD_Pet_ItemPools.ClassModPools.Pool_Chronicler_ClassMod_All'
-                    
-                ],
+                pool_names=[class_mods_per_class[f"{pc.PlayerClass.Name}_Legendary"] for pc in unrealsdk.find_all("WillowPlayerController") if pc.Name != "Default__WillowPlayerController"],
             )
 
         # Relic
