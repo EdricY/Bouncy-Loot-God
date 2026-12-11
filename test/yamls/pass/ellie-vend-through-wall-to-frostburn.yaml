@@ -39,7 +39,7 @@ Borderlands 2:
   remove_missable_checks: remove
   remove_raidboss_checks: remove
     # remove locations you can't/don't want to do.
-  remove_locations: ["Symbol Dust: Speedway Wall", "Chest Sanctuary: Roland's Armory", "Challenge ThreeHornsDivide: Man's Best Friends", "Challenge Sanctuary: Jackpot!", "Challenge Misc: Compl33tionist"]
+  remove_locations: ["Symbol TheDust: Speedway Wall", "Chest Sanctuary: Roland's Armory", "Challenge ThreeHornsDivide: Man's Best Friends", "Challenge Sanctuary: Jackpot!", "Challenge Misc: Compl33tionist"]
   include_locations: []
   death_link_punishment: ffyl
   death_link_send_mode: death
@@ -55,6 +55,6 @@ Borderlands 2:
     Melee: 1
   plando_items:
     - item: "Travel: Frostburn Canyon"
-      location: "Vending Dust Ellie's: Meds"
+      location: "Vending TheDust Ellie's: Meds"
       from_pool: true
       force: true
