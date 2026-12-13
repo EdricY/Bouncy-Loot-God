@@ -30,7 +30,7 @@ def add_list_item(
             with prevent_hooking_direct_calls():
                 enable_ap_play = blg.is_archi_connected and blg.settings.get("character_selected", None)
                 obj.AddListItem(PLAY_AP_EVENT_ID, PLAY_AP_MENU_NAME, not enable_ap_play, False)
-                obj.AddListItem(CONTINUE_AP_EVENT_ID, CONTINUE_AP_MENU_NAME, not enable_ap_play, False)
+                obj.AddListItem(CONTINUE_AP_EVENT_ID, CONTINUE_AP_MENU_NAME, not enable_ap_play or not save_is_for_seed(), False)
             return Block
         case "$WillowMenu.WillowScrollingListDataProviderFrontEnd.Play_Continue" :
             return Block
