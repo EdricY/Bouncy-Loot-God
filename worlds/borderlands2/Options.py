@@ -691,6 +691,29 @@ class RemoveRaidbossChecks(Choice):
     default = 0
 
 
+# character_selected
+class Character(Choice):
+    """
+    Select which character to play as, blocks out other characters from selection
+    """
+    display_name = "Playable Character"
+    option_all = 0
+    alias_ingame_select = 0
+    option_axton = 1
+    alias_commando = 1
+    option_zer0 = 2
+    alias_zero = 2
+    alias_assassin = 2
+    option_maya = 3
+    alias_siren = 3
+    option_salvador = 4
+    alias_gunzerker = 4
+    option_gaige = 5
+    alias_mechromancer = 5
+    option_krieg = 6
+    alias_psycho = 6
+    default = 0
+    
 # always_on_level
 class AlwaysOnLevel(Choice):
     """
@@ -843,6 +866,7 @@ class Borderlands2Options(PerGameCommonOptions):
     remove_locations: RemoveLocations
     include_locations: IncludeLocations
     remove_raidboss_checks: RemoveRaidbossChecks
+    character_selected: Character
     always_on_level: AlwaysOnLevel
     max_level_checks: MaxLevelChecks
     death_link: DeathLink

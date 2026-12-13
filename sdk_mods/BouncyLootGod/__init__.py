@@ -415,7 +415,6 @@ def fetch_settings():
         msg = blg.sock.recv(4096)
         msg_str = msg.decode()
         blg.settings = json.loads(msg_str)
-        blg.settings["character_selected"] = blg.settings.get("character_selected", "Lawbringer")
     except socket.error as error:
         print(error)
         show_chat_message("fetch_settings: something went wrong.")

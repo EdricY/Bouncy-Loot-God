@@ -559,6 +559,30 @@ class RemoveRaidbossChecks(Choice):
     default = 0
 
 
+# character_selected
+class Character(Choice):
+    """
+    Select which character to play as, blocks out other characters from selection
+    """
+    display_name = "Playable Character"
+    option_all = 0
+    alias_ingame_select = 0
+    option_athena = 1
+    alias_gladiator = 1
+    option_wilhelm = 2
+    alias_enforcer = 2
+    option_nisha = 3
+    alias_lawbringer = 3
+    option_claptrap = 4
+    alias_fragtrap = 4
+    option_jack = 5
+    alias_doppelganger = 5
+    alias_doppel = 5
+    option_aurelia = 6
+    alias_baroness = 6
+    default = 0
+
+
 # always_on_level
 class AlwaysOnLevel(Choice):
     """
@@ -714,6 +738,7 @@ class BorderlandsTPSOptions(PerGameCommonOptions):
     remove_locations: RemoveLocations
     include_locations: IncludeLocations
     remove_raidboss_checks: RemoveRaidbossChecks
+    character_selected: Character
     always_on_level: AlwaysOnLevel
     max_level_checks: MaxLevelChecks
     death_link: DeathLink
