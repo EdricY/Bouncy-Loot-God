@@ -10,6 +10,8 @@ from unrealsdk.unreal import BoundFunction, UObject, WrappedStruct
 
 PLAY_AP_EVENT_ID: int = 1418
 PLAY_AP_MENU_NAME: str = "PLAY ARCHIPELAGO"
+CONTINUE_AP_EVENT_ID: int = 1419
+CONTINUE_AP_MENU_NAME: str = "CONTINUE ARCHIPELAGO"
 
 # This hook is called any time any item is added to the scrolling list menus
 # We only turn it on for a limited time while generating the main/pause menus, and use it to inject
@@ -21,12 +23,17 @@ def add_list_item(
         _3: Any,
         _4: BoundFunction,
 ) -> type[Block] | None:
-    if args.Caption == "$WillowMenu.WillowScrollingListDataProviderFrontEnd.Play_NewGame" :
+    blg = get_globals()
+    match args.Caption:
+        case "$WillowMenu.WillowScrollingListDataProviderFrontEnd.Play_NewGame" :
             # Add the mod entry right before the New Game option in the menu
-        with prevent_hooking_direct_calls():
-            blg = get_globals()
-            enable_ap_play = blg.is_archi_connected and blg.settings.get("character_selected", None)
-            obj.AddListItem(PLAY_AP_EVENT_ID, PLAY_AP_MENU_NAME, not enable_ap_play, False)
+            with prevent_hooking_direct_calls():
+                enable_ap_play = blg.is_archi_connected and blg.settings.get("character_selected", None)
+                obj.AddListItem(PLAY_AP_EVENT_ID, PLAY_AP_MENU_NAME, not enable_ap_play, False)
+                obj.AddListItem(CONTINUE_AP_EVENT_ID, CONTINUE_AP_MENU_NAME, not enable_ap_play, False)
+            return Block
+        case "$WillowMenu.WillowScrollingListDataProviderFrontEnd.Play_Continue" :
+            return Block
     return None
 
 
@@ -46,20 +53,20 @@ def frontend_populate_post(*_: Any) -> None:
 
 
 templates = {
-    "FR4G-TP": "GD_DefaultProfiles.Prototype.Profile_Prototype",
-    "Lawbringer": "GD_DefaultProfiles.Lawbringer.Profile_Lawbringer",
-    "Gladiator": "GD_DefaultProfiles.Gladiator.Profile_Gladiator",
-    "Enforcer": "GD_DefaultProfiles.Enforcer.Profile_Enforcer",
-    "Baroness": "GD_CrocusPackageDef.Profiles.Profile_Baroness",
-    "Doppelganger": "GD_QuincePackageDef.Profiles.Profile_Doppelganger",
+    1: "GD_DefaultProfiles.Gladiator.Profile_Gladiator", #Gladiator
+    2: "GD_DefaultProfiles.Enforcer.Profile_Enforcer", #Enforcer
+    3: "GD_DefaultProfiles.Lawbringer.Profile_Lawbringer", #Lawbringer
+    4: "GD_DefaultProfiles.Prototype.Profile_Prototype", #FR4G-TP
+    5: "GD_CrocusPackageDef.Profiles.Profile_Baroness", #Baroness
+    6: "GD_QuincePackageDef.Profiles.Profile_Doppelganger", #Doppelganger
 }
 char_selection_movies = {
-    "FR4G-TP": "/ package/UI_CharacterPortraits/Fragtrap",
-    "Lawbringer": "/ package/UI_CharacterPortraits/Nisha",
-    "Gladiator": "/ package/UI_CharacterPortraits/Athena",
-    "Enforcer": "/ package/UI_CharacterPortraits/Wilhelm",
-    "Baroness": "/ package/CRO_UI_CharacterPortraits/Aurelia",
-    "Doppelganger": "/ package/UI_QU_CharacterPortraits/Jack",
+    1: "/ package/UI_CharacterPortraits/Athena", #Gladiator
+    2: "/ package/UI_CharacterPortraits/Wilhelm", #Enforcer
+    3: "/ package/UI_CharacterPortraits/Nisha", #Lawbringer
+    4: "/ package/UI_CharacterPortraits/Fragtrap", #FR4G-TP
+    5: "/ package/UI_QU_CharacterPortraits/Jack", #Doppelganger
+    6: "/ package/CRO_UI_CharacterPortraits/Aurelia", #Baroness
 }
 def setup_ap_save(template_name) -> None:
     template_save_game = unrealsdk.find_object('PlayerSaveGame', template_name)
@@ -68,6 +75,12 @@ def setup_ap_save(template_name) -> None:
     get_pc().GetWillowGlobals().GetWillowSaveGameManager().SetCachedPlayerSaveGame(0, new_save_game)
     get_pc().LoadCachedSaveGame()
 
+def save_is_for_seed() -> bool:
+    blg = get_globals()
+    seed = blg.settings.get("seed", None)
+    if not seed:
+        return False
+    return len(get_pc().GetWillowGlobals().GetWillowSaveGameManager().SaveDataLoadedFromList)
 
 # Called whenever any entry in the menus is clicked. Since we use a custom event, we need a custom
 # implementation to actually open it.
@@ -82,9 +95,20 @@ def frontend_handle_click(
         movie = args.TheList.MyOwnerMovie
         if not movie.IsOverlayMenuOpen():
             char_option = get_globals().settings.get("character_selected", None)
-            if char_option != "NOT_FOUND":
+            if char_option:
                 setup_ap_save(templates[char_option])
                 return _1.HandleClick(int(_1.EVENT_ID_NEW_GAME), args.TheList)
+            return Block, True
+
+    if args.EventID == CONTINUE_AP_EVENT_ID:
+        movie = args.TheList.MyOwnerMovie
+        if not movie.IsOverlayMenuOpen():
+            char_option = get_globals().settings.get("character_selected", None)
+            if char_option:
+                if save_is_for_seed():
+                    return _1.HandleClick(int(_1.EVENT_ID_CONTINUE), args.TheList)
+                else:
+                    return _1.HandleClick(int(_1.EVENT_ID_SELECT_CHARACTER), args.TheList)
             return Block, True
 
     return None
@@ -118,6 +142,14 @@ def save_game_ap(mgr: UObject, args, ret: Any, func: BoundFunction):
     save_prefix = f"BLG_{seed}"
     if blg.is_archi_connected and seed and not args.FileName.startswith(save_prefix):
         return Block, mgr.SaveGame(args.ControllerId, args.SaveGame, f"{save_prefix}{args.FileName}", args.PS3UserNum)
+    return None
+@hook("WillowGame.WillowSaveGameManager:BeginLoadGame")
+def begin_load_game_ap(mgr: UObject, args, ret: Any, func: BoundFunction):
+    blg = get_globals()
+    seed = blg.settings.get("seed", None)
+    save_prefix = f"BLG_{seed}"
+    if blg.is_archi_connected and seed and not args.FileName.startswith(save_prefix):
+        return Block, mgr.BeginLoadGame(args.ControllerId, f"{save_prefix}{args.FileName}", args.PS3UserNum)
     return None
 @hook("WillowGame.WillowSaveGameManager:GetSaveGameList")
 def get_save_game_ap(mgr: UObject, args, ret: Any, func: BoundFunction):
@@ -154,5 +186,6 @@ main_menu_hooks = [
     select_character_start,
     frontend_populate_pre,
     frontend_handle_click,
-    frontend_populate_post
+    frontend_populate_post,
+    begin_load_game_ap
 ]
