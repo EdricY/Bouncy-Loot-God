@@ -52,6 +52,7 @@ if game_is_tps():
         "AKe_cork_vosq_sidequests.RaidBoss.Ak_Play_VOSQ_Cork_RaidBoss_0200_TinyTina", #yay
         "AKe_cork_vosq_sidequests.RaidBoss.Ak_Play_VOSQ_Cork_RaidBoss_0250_TinyTina" #woo-WOO (fast)
     ]
+    from BouncyLootGod.bl_tps.mod_options import mod_settings
 else:
     from BouncyLootGod.bl2.entrances import entrance_to_req_areas, travel_targets, region_translation_dict
     from BouncyLootGod.bl2.vault_symbols import vault_symbol_pathname_to_name
@@ -64,6 +65,7 @@ else:
         "Ake_VOCT_Contextual.Ak_Play_VOCT_Steve_HeyOo", # heyoo
         "Ake_VOSQ_Sidequests.Ak_Play_VOSQ_ShootInFace_09_live_ShootyFace", # thank you!
     ]
+    mod_settings = [] #game specific settings
 from BouncyLootGod.enemies import enemy_class_to_loc_name, oid_generic_drop_chance_override, setup_generic_mob_drops
 from BouncyLootGod.vending import vending_machine_position_to_name, use_vending_machine
 from BouncyLootGod.archi_data import item_name_to_id, item_id_to_name, loc_name_to_id
@@ -1898,6 +1900,7 @@ mod_instance = build_mod(
         *black_market_hooks,
         *character_hooks,
         *mission_hooks,
+        *mod_settings
     ]
 )
 

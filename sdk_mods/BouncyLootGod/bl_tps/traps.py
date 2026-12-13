@@ -6,6 +6,7 @@ from mods_base import get_pc, ENGINE
 from coroutines import start_coroutine_tick, WaitForSeconds
 from BouncyLootGod.bl2.loot_pools import spawn_gear_from_pool, create_modified_item_pool
 from BouncyLootGod.bl_tps.ui import display_claptrapped_ui
+from BouncyLootGod.bl_tps.mod_options import dvd_screen_speed_setting
 from BouncyLootGod.pawn import spawn_at_relative, spawn_at_dist
 from BouncyLootGod.state import get_or_create_package
 from unrealsdk.hooks import Type
@@ -96,7 +97,7 @@ def wait_for_player_active(pc, ticks_to_hold:int = None, tick_id:str = None):
                 ticks += 1
             yield WaitForSeconds(0.2)
     del active_holds[tick_id]
-#TODO: fill this in when implementing generics V2 for TPS
+    
 trap_pawn_def = []
 fire_weapon_function_name = "WillowGame.WillowWeapon:FireAmmunition"
 def hook_into_weapon_fire(name, call, count):
@@ -287,7 +288,7 @@ def tiny_player_screen(duration=15):
     vp = lc.ViewportClient
     si = vp.SplitscreenInfo
     screen = si[0].PlayerData[0]
-    size = 0.2
+    size = 0.3
     if next(add_ticks_or_wait_for_player_active(pc, duration*5, 'tiny_player_screen')):
         return
     hud_gfx = pc.GetHudMovie()
@@ -325,8 +326,8 @@ def tiny_player_screen(duration=15):
             pc.PlayAkEvent(unrealsdk.find_object("AkEvent", "Ake_Marigold_Wep_Pistols.Ak_Play_Dlc_Marigold_Wep_PartyPopper_Fire"))
             pc.PlayAkEvent(unrealsdk.find_object("AkEvent", "Ake_Marigold_Wep_Pistols.Ak_Play_Dlc_Marigold_Wep_PartyPopper_Fire"))
             pc.PlayAkEvent(unrealsdk.find_object("AkEvent", "Ake_Marigold_Wep_Pistols.Ak_Play_Dlc_Marigold_Wep_PartyPopper_Fire"))
-        next_x = screen.OriginX + (0.0003 * dir_x)
-        next_y = screen.OriginY + (0.0002193 * dir_y)
+        next_x = screen.OriginX + (0.0003 * dvd_screen_speed_setting * dir_x)
+        next_y = screen.OriginY + (0.0002193 * dvd_screen_speed_setting * dir_y)
         screen.OriginX = next_x
         screen.OriginY = next_y
         hud_gfx.SetViewport(int(org_dimensions.X * screen.OriginX), int(org_dimensions.Y * screen.OriginY), int(org_dimensions.X * org_viewport_scale.X * screen.SizeX), int(org_dimensions.Y * org_viewport_scale.Y * screen.SizeY))
@@ -426,3 +427,4 @@ def trigger_fragtrap_skill(skill, after_duration_skill=None, duration_override=N
         pc.ServerDeactivateSkill(skill, True)
         pc.ServerActivateSkill(after_duration_skill, None, 5)
     return None
+
