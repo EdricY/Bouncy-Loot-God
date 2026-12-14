@@ -1,7 +1,7 @@
 from typing import Any
 
 import unrealsdk
-from BouncyLootGod.state import get_globals
+from BouncyLootGod.state import get_globals, game_is_tps, game_is_bl2
 from unrealsdk.hooks import Block, Type, prevent_hooking_direct_calls
 
 from mods_base import hook, get_pc
@@ -51,23 +51,40 @@ def frontend_populate_pre(*_: Any) -> None:
 def frontend_populate_post(*_: Any) -> None:
     add_list_item.disable()
 
-
-templates = {
-    1: "GD_DefaultProfiles.Gladiator.Profile_Gladiator", #Gladiator
-    2: "GD_DefaultProfiles.Enforcer.Profile_Enforcer", #Enforcer
-    3: "GD_DefaultProfiles.Lawbringer.Profile_Lawbringer", #Lawbringer
-    4: "GD_DefaultProfiles.Prototype.Profile_Prototype", #FR4G-TP
-    5: "GD_CrocusPackageDef.Profiles.Profile_Baroness", #Baroness
-    6: "GD_QuincePackageDef.Profiles.Profile_Doppelganger", #Doppelganger
-}
-char_selection_movies = {
-    1: "/ package/UI_CharacterPortraits/Athena", #Gladiator
-    2: "/ package/UI_CharacterPortraits/Wilhelm", #Enforcer
-    3: "/ package/UI_CharacterPortraits/Nisha", #Lawbringer
-    4: "/ package/UI_CharacterPortraits/Fragtrap", #FR4G-TP
-    5: "/ package/UI_QU_CharacterPortraits/Jack", #Doppelganger
-    6: "/ package/CRO_UI_CharacterPortraits/Aurelia", #Baroness
-}
+if game_is_tps():
+    templates = {
+        1: "GD_DefaultProfiles.Gladiator.Profile_Gladiator", #Gladiator
+        2: "GD_DefaultProfiles.Enforcer.Profile_Enforcer", #Enforcer
+        3: "GD_DefaultProfiles.Lawbringer.Profile_Lawbringer", #Lawbringer
+        4: "GD_DefaultProfiles.Prototype.Profile_Prototype", #FR4G-TP
+        5: "GD_QuincePackageDef.Profiles.Profile_Doppelganger", #Doppelganger
+        6: "GD_CrocusPackageDef.Profiles.Profile_Baroness", #Baroness
+    }
+    char_selection_movies = {
+        1: "/ package/UI_CharacterPortraits/Athena", #Gladiator
+        2: "/ package/UI_CharacterPortraits/Wilhelm", #Enforcer
+        3: "/ package/UI_CharacterPortraits/Nisha", #Lawbringer
+        4: "/ package/UI_CharacterPortraits/Fragtrap", #FR4G-TP
+        5: "/ package/UI_QU_CharacterPortraits/Jack", #Doppelganger
+        6: "/ package/Cro_UI_CharacterPortraits/Aurelia", #Baroness
+    }
+elif game_is_bl2():
+    templates = {
+        1: 'GD_DefaultProfiles.Soldier.Profile_Soldier', #axton
+        2: 'GD_DefaultProfiles.Assassin.Profile_Assassin', #Zer0
+        3: 'GD_DefaultProfiles.Siren.Profile_Siren', #maya
+        4: 'GD_DefaultProfiles.Mercenary.Profile_Mercenary', #salvador
+        5: 'GD_TulipPackageDef.Profiles.Profile_Mechromancer', #gaige
+        6: 'GD_LilacPackageDef.Profiles.Profile_LilacPlayerClass', #krieg
+    }
+    char_selection_movies = {
+        1: "/ package/UI_CharacterPortraits/Soldier", #axton
+        2: "/ package/UI_CharacterPortraits/Assassin", #Zer0
+        3: "/ package/UI_CharacterPortraits/Siren", #maya
+        4: "/ package/UI_CharacterPortraits/Gunzerker", #salvador
+        5: "/ package/UI_Tulip_CharacterPortraits/Mechromancer", #gaige
+        6: "/ package/UI_LilacCharacterPortraits/Psycho", #krieg
+    }
 def setup_ap_save(template_name) -> None:
     template_save_game = unrealsdk.find_object('PlayerSaveGame', template_name)
     new_save_game = unrealsdk.construct_object('PlayerSaveGame', template_save_game, template_obj=template_save_game)
@@ -80,7 +97,8 @@ def save_is_for_seed() -> bool:
     seed = blg.settings.get("seed", None)
     if not seed:
         return False
-    return len(get_pc().GetWillowGlobals().GetWillowSaveGameManager().SaveDataLoadedFromList)
+    save_prefix = f"BLG_{seed}"
+    return save_prefix in get_pc().GetWillowGlobals().GetWillowSaveGameManager().LastLoadedFilePath
 
 # Called whenever any entry in the menus is clicked. Since we use a custom event, we need a custom
 # implementation to actually open it.
