@@ -45,6 +45,7 @@ Backup your BL2 characters before proceeding! They are located at Documents/my g
 
 1. With a multiworld running, Open "Borderlands 2 Client" from the Archipelago Launcher (restart the launcher if it's not there).
 2. Connect to the multiworld (enter slot name and password if needed).
+   - **ONLY IF USING THE LATEST BLEEDING EDGE** The client will ask for you to select a PopTracker Pack. This is **NOT** the PopTracker available for v0.5.5, this is a new tracker that is built into the Borderlands 2 Client. You can either cancel it and ignore the pack and you will not be asked again, or you can use [this](https://github.com/DDogeOneeSama/Borderlands-2-UT-PopTracker) pack, which is not complete as of time of writing. 
 3. Open Borderlands 2 and enable the mod.
 
 Double check from the in-game mod menu that coroutines says version 1.1 and "Loaded".
