@@ -74,13 +74,12 @@ def player_active(pc):
     return pc.GetHudMovie() is not None and not pc.IsPaused()
 active_holds = dict()
 def add_ticks_or_wait_for_player_active(pc, ticks_to_add_to_existing:int = None, tick_id:str = None):
-    hold = active_holds.get(tick_id, None)
-    if hold is None:
-        for _ in wait_for_player_active(pc, None, tick_id):
-            pass
-    else:
+    if tick_id in active_holds:
         active_holds[tick_id] += ticks_to_add_to_existing
-    yield hold is not None
+        return True
+
+    yield from wait_for_player_active(pc, None, tick_id)
+    return False
 
 
 def wait_for_player_active(pc, ticks_to_hold:int = None, tick_id:str = None):
@@ -103,6 +102,8 @@ fire_weapon_function_name = "WillowGame.WillowWeapon:FireAmmunition"
 def hook_into_weapon_fire(name, call, count):
     times_triggered = 0
     def hook_into_weapon_fire_fn(obj: unreal.UObject, args: unreal.WrappedStruct, ret, func: unreal.BoundFunction):
+        if "WillowPlayerPawn" in str(obj.Owner):
+            return
         nonlocal times_triggered
         try:
             call()
@@ -271,7 +272,7 @@ def trigger_game_trap(trap_name):
     return False
 def player_fov(fov, duration=15):
     pc = get_pc()
-    if next(add_ticks_or_wait_for_player_active(pc, duration*5, 'player_fov')):
+    if (yield from add_ticks_or_wait_for_player_active(pc, duration*5, 'player_fov')):
         return
     display_claptrapped_ui(duration_override=duration, skill_name_override="Trap: Field of View")
     fov_bk_default = pc.DefaultFov
@@ -289,7 +290,7 @@ def tiny_player_screen(duration=15):
     si = vp.SplitscreenInfo
     screen = si[0].PlayerData[0]
     size = 0.3
-    if next(add_ticks_or_wait_for_player_active(pc, duration*5, 'tiny_player_screen')):
+    if (yield from add_ticks_or_wait_for_player_active(pc, duration*5, 'tiny_player_screen')):
         return
     hud_gfx = pc.GetHudMovie()
     org_dimensions = hud_gfx.GetViewportDimensions()
@@ -326,8 +327,8 @@ def tiny_player_screen(duration=15):
             pc.PlayAkEvent(unrealsdk.find_object("AkEvent", "Ake_Marigold_Wep_Pistols.Ak_Play_Dlc_Marigold_Wep_PartyPopper_Fire"))
             pc.PlayAkEvent(unrealsdk.find_object("AkEvent", "Ake_Marigold_Wep_Pistols.Ak_Play_Dlc_Marigold_Wep_PartyPopper_Fire"))
             pc.PlayAkEvent(unrealsdk.find_object("AkEvent", "Ake_Marigold_Wep_Pistols.Ak_Play_Dlc_Marigold_Wep_PartyPopper_Fire"))
-        next_x = screen.OriginX + (0.0003 * dvd_screen_speed_setting * dir_x)
-        next_y = screen.OriginY + (0.0002193 * dvd_screen_speed_setting * dir_y)
+        next_x = screen.OriginX + (0.0003 * dvd_screen_speed_setting.value * dir_x)
+        next_y = screen.OriginY + (0.0002193 * dvd_screen_speed_setting.value * dir_y)
         screen.OriginX = next_x
         screen.OriginY = next_y
         hud_gfx.SetViewport(int(org_dimensions.X * screen.OriginX), int(org_dimensions.Y * screen.OriginY), int(org_dimensions.X * org_viewport_scale.X * screen.SizeX), int(org_dimensions.Y * org_viewport_scale.Y * screen.SizeY))
@@ -355,7 +356,7 @@ def tiny_player_screen(duration=15):
     
 def rotate_player(duration=15):
     pc = get_pc()
-    if next(add_ticks_or_wait_for_player_active(pc, duration*5, 'rotate_player')):
+    if (yield from add_ticks_or_wait_for_player_active(pc, duration*5, 'rotate_player')):
         return
     invert_gamepad =pc.PlayerInput.bInvertGamePad
     invert_gamepad_move =pc.PlayerInput.bInvertGamePadMove
