@@ -1846,6 +1846,7 @@ mod_instance = build_mod(
         oid_jump_z_downscale,
         oid_sprint_downscale,
         oid_generic_drop_chance_override,
+        *mod_settings,
     ],
     on_enable=on_enable,
     on_disable=on_disable,
@@ -1899,8 +1900,7 @@ mod_instance = build_mod(
         block_equip,
         *black_market_hooks,
         *character_hooks,
-        *mission_hooks,
-        *mod_settings
+        *mission_hooks
     ]
 )
 
