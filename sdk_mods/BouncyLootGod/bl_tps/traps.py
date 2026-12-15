@@ -102,7 +102,7 @@ fire_weapon_function_name = "WillowGame.WillowWeapon:FireAmmunition"
 def hook_into_weapon_fire(name, call, count):
     times_triggered = 0
     def hook_into_weapon_fire_fn(obj: unreal.UObject, args: unreal.WrappedStruct, ret, func: unreal.BoundFunction):
-        if "WillowPlayerPawn" in str(obj.Owner):
+        if "WillowPlayerPawn" not in str(obj.Owner):
             return
         nonlocal times_triggered
         try:
