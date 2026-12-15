@@ -180,7 +180,7 @@ vending_machine_position_to_name = {
     "32670,4066":           "Vending BadassBar: Meds",
     "-44247,42252":         "Vending SouthernRaceway: Torgue Vendor",
     "-44108,42363":         "Vending SouthernRaceway: Ammo",
-    "-43982,42463":         "Vending southernRaceway: Meds",
+    "-43982,42463":         "Vending SouthernRaceway: Meds",
     "37097,5507":           "Vending Forge Spawn: Torgue Vendor",
     "37221,5735":           "Vending Forge Spawn: Ammo",
     "37300,5922":           "Vending Forge Spawn: Meds",
