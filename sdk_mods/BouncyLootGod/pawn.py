@@ -20,7 +20,8 @@ def spawn_at_dist(popfactory, dist=1000, height=0):
         OpportunityIdx=0,
         PopOppFlags=0,
     )
-    pawn.MyWillowMind.AddTargetable(get_pc(), True, True, True)
+    if pawn and pawn.MyWillowMind:
+        pawn.MyWillowMind.AddTargetable(get_pc(), True, True, True)
     return pawn
 
     # popfactory.SpawnAIPawn(
@@ -57,5 +58,6 @@ def spawn_at_relative(popfactory, x=0, y=0, z=0):
         OpportunityIdx=0,
         PopOppFlags=0,
     )
-    pawn.MyWillowMind.AddTargetable(get_pc(), True, True, True)
+    if pawn and pawn.MyWillowMind:
+        pawn.MyWillowMind.AddTargetable(get_pc(), True, True, True)
     return pawn
