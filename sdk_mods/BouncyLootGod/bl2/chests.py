@@ -97,7 +97,7 @@ chest_dict = {
 "iris_dl2_p~-2136,-31287":                    "Chest TheBeatdown: Rooftops",
 "iris_dl2_p~-10968,-31538":                   "Chest TheBeatdown: Gun Emporeum Alley",
 "iris_dl3_p~19045,21867":                     "Chest Forge: Landing Pad Maintenance",
-"iris_dl3_p~18072,15990":                     "Chest Forge: Forge Parkour",
+"iris_dl3_p~18072,15990":                     "Chest Forge: Parkour",
 "iris_dl3_p~50636,21405":                     "Chest Forge: Junkyard",
 "sage_hyperionship_p~29073,29155":            "Chest HSSTerminus: Chest #5",
 "sage_hyperionship_p~27409,30832":            "Chest HSSTerminus: Chest #10",
