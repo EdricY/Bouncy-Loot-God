@@ -22,7 +22,7 @@ def init_game_traps():
         unrealsdk.load_package("Eridian_slaughter_Combat")
         traps["Opha"] = clone_pawn("GD_Population_Eridian_Opha.Population.PopDef_Opha_Normal.PopulationFactoryBalancedAIPawn_9",2) #opha
         traps["Pondor"] = clone_pawn("GD_Pet_Population_Guardians.Population.PopDef_GuardianPondor.PopulationFactoryBalancedAIPawn_0") #pondor
-        traps["Felicity"] = clone_pawn("GD_DahlCombatSuit_Felicity.Population.PopDef_DahlCombatSuit_Felicity:PopulationFactoryBalancedAIPawn_0") #felicity
+        traps["Felicity"] = clone_pawn("GD_DahlCombatSuit_Felicity.Population.PopDef_DahlCombatSuit_Felicity:PopulationFactoryBalancedAIPawn_0", -2) #felicity
         traps["Security_bot"] = clone_pawn("GD_DahlCombatSuit_Mini.Population.PopDef_DahlCombatSuit_Mini:PopulationFactoryBalancedAIPawn_0",4) #security bot
         traps["Flameknuckle"] = clone_pawn("GD_DahlPowersuit_KnuckleRepaired.Population.PopDef_DahlPowersuit_KnuckleRepaired:PopulationFactoryBalancedAIPawn_0",1) #flameknuckle
         traps["Eternal_suit"] = clone_pawn("GD_Pet_Population_Dahl.Mixes.PopDef_Mix_EternalPowersuits:PopulationFactoryBalancedAIPawn_0",2) #eternal suit
@@ -45,7 +45,7 @@ pawn_clone_suffix = "_AP_Trap"
 def clone_pawn(pawn_factory_def:str, level_offset:int=None):
     pgk = get_or_create_package()
     try:
-        factory = unrealsdk.construct_object("PopulationFactoryBalancedAIPawn", pgk, pawn_factory_def.split(':')[-1] + pawn_clone_suffix, 0, unrealsdk.find_object("PopulationFactoryBalancedAIPawn",pawn_factory_def))
+        factory = unrealsdk.construct_object("PopulationFactoryBalancedAIPawn", pgk, pawn_factory_def.split(':')[0] + pawn_clone_suffix, 0, unrealsdk.find_object("PopulationFactoryBalancedAIPawn",pawn_factory_def))
         factory.PawnBalanceDefinition = unrealsdk.construct_object("AIPawnBalanceDefinition", pgk, factory.PawnBalanceDefinition.Name + pawn_clone_suffix, 0, factory.PawnBalanceDefinition)
         if level_offset is not None:
             level_offset_str = str(level_offset)
@@ -139,8 +139,8 @@ def trigger_game_spawn_trap(spawn_name):
         spawn_at_dist(traps[spawn_name], dist=-1000)
         display_claptrapped_ui(duration_override=1.5, skill_name_override="Spawn Trap: " + spawn_name)
     elif spawn_name == "Nel":
-        spawn_at_dist(traps[spawn_name], dist=1000)
-        spawn_at_dist(traps[spawn_name], dist=-1000)
+        trigger_nel_transform(spawn_at_dist(traps[spawn_name], dist=1000))
+        trigger_nel_transform(spawn_at_dist(traps[spawn_name], dist=-1000))
         display_claptrapped_ui(duration_override=1.5, skill_name_override="Spawn Trap: " + spawn_name)
     elif spawn_name == "Dahl Elementals":
         spawn_at_relative(traps["Dahl_rocket"], x=400, y=400)
@@ -160,6 +160,17 @@ def trigger_game_spawn_trap(spawn_name):
         display_claptrapped_ui(duration_override=1.5, skill_name_override="Spawn Trap: " + spawn_name)
     elif spawn_name == "Wormhole":
         start_coroutine_tick(spawn_wormholes())
+        
+def trigger_nel_transform(nel_pawn, skill_effect_manag=False):
+    scav_allegiance = unrealsdk.find_object("PawnAllegiance", 'GD_Co_AI_Allegiance.Allegiance_Scavs')
+    nel_pawn.SetAllegiance(scav_allegiance)
+    # special_move = unrealsdk.find_object("Behavior_SpecialMove", 'GD_Nel.Character.AIDef_Nel:AIBehaviorProviderDefinition_0.Behavior_SpecialMove_273')
+    # stance = unrealsdk.find_object("Behavior_SetStance", 'GD_Nel.Character.AIDef_Nel:AIBehaviorProviderDefinition_0.Behavior_SetStance_2')
+    # allegiance = unrealsdk.find_object("Behavior_ChangeAllegiance", 'Deadsurface_Dynamic.TheWorld:PersistentLevel.Main_Sequence.Last_Requests.SeqAct_ApplyBehavior_6.Behavior_ChangeAllegiance_0')
+    # special_move.PlaySpecialMove(nel_pawn.SMComponent)
+    # stance.ApplyBehavior(nel_pawn)
+    # stance.ApplyBehavior(allegiance)
+    
 def spawn_wormholes():
     pc = get_pc()
     yield from wait_for_player_active(pc)
