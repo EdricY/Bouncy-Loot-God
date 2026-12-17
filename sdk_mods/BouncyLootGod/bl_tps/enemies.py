@@ -83,6 +83,7 @@ enemy_class_to_loc_name = {
     "CharClass_Ma_Chip":                                    "Enemy: Shame/Chip",
     # "CharClass_Ma_Cookie":                                  "Enemy: Cookie",
     "PawnDef_Ma_RexLoaderMinion":                           "Enemy: Minion", #custom pawn def
+    "PawnBalance_RexLoaderMinion":                          "Enemy: Minion",
     # "CharClass_Ma_EarWormTentacle":                       "Enemy: Catchy Hook!", 
     # "CharClass_Ma_EarWormTentacle":                       "Enemy: Floor Filler!", 
     # "CharClass_Ma_EarWormTentacle":                       "Enemy: Key Change!", 
