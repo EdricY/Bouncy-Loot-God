@@ -703,6 +703,7 @@ region_translation_dict = {
     "candlerakk":                      "Candlerakk's Crag",
     "crag":                            "Candlerakk's Crag",
     "candle":                          "Candlerakk's Crag",
+    "hssterminus":                     "HSSTerminus",
     "hss":                             "HSSTerminus",
     "terminus":                        "HSSTerminus",
     "t":                               "HSSTerminus",
