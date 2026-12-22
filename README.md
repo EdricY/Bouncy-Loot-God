@@ -139,6 +139,7 @@ start_inventory_from_pool:
     - `YellowCandy` increases movement speed and reload speed.
     - `BlueCandy` gives ammo regeneration and applies a knockback nova when dealing melee damage.
   - `3 Skill Points`. They do just what they say on the tin. Skill Points are handled differently than other filler and will stop being added once you can reach 120 skill points.
+    - Disabling 3 Skill Points filler does not make them work normally at the moment.
   - `$100`. The only denomination of money that is filler at the moment is `$100`.
   - `10 Eridium`. You get 10 Eridium added to your Eridium Wallet.
   - `10% Exp`. You receive enough experience to go up a whole 10th of your Exp bar, regardless of your level.
@@ -252,7 +253,7 @@ Select the current story mission and enter Sanctuary. You should see a message t
 You can also hit inaccessible quest turn in points when Hammerlock leaves to Sanctuary but you don't have access to Sanctuary yet. In this case, approach the Southern Shelf Bounty Board and the blocked quests should appear there.
 
 ### What's up with the item called `3 Skill Points (p)`?
-This is for AP world generation reasons. If you want the technical reasons read on... Skill points are fundamentally used as filler items, but there is one case where it needs to be treated as a progression item (i.e. something requires you to use your action skill). The `(p)` version is the progression version. Additionally, this should have the nice side effect of ensuring you receive skill points early with high progression balancing.
+This is for AP world generation reasons. If you want the technical reasons read on... Skill points are fundamentally used as filler items, but there is one case where it needs to be treated as a progression item (i.e. something requires you to use your action skill). The `(p)` version is the progression version. Additionally, this should have the nice side effect of ensuring you receive skill points early with high progression balancing. Also disabling them as filler does not make them work normally. You will jsut create a run where you only have the one progression branded set of 3 Skill Points (p) and one set of the regular filler 3 Skill Points, due to how generation works.
 
 ### What's the item called `Generic: Name_of_Enemy`?
 This item is a pizza that types of enemies can drop in this mod. The yaml option `generic_mob_checks`, determines the percentage chance that killing an enemy (that has a generic item) will drop their pizza. If the pizza drops outside of the map, or falls through the map out of reach, you can use your crouch button (even if you don't have crouch unlocked) to bring all pizzas on your current map to you.
@@ -287,6 +288,9 @@ At the moment, you are meant to buy the bank upgrade to progress Plan B as the o
 If you find yourself in a state where you are unable to receive the Fuel Cell from Earl from the bank upgrade, assuming you still have at least 4 Eridium, turn off BouncyLootGod from the pause menu, then buy anything from Earl. This should progress the mission and you will be free to reenable BouncyLootGod from the pause menu.
 
 If this method has not resolved your issue, please bring up your issue in the AP After Dark Discord channel for Borderlands 2.
+
+### I plan on playing as Krieg, is there anything I should know?
+Yes. If you plan on playing as Krieg, make sure you put in your yaml's `remove_location` option: "Challenge CausticCaverns: Ever Blow Bubbles...?", "Challenge ThreeHornsValley: This Ain't My First Rodeo". As Krieg is, in most cases, incapable of completing these challenges. So to save the time it would take to have to manually send these locations later on, just remove them now.
 
 ### Where do I report issues?
 You can message in the Discord or create an issue on GitHub. Please try to check if you are reporting a known issue on either the release page or searching in Discord. Make sure to include the version you are playing with the report!
