@@ -312,7 +312,7 @@ ut_tracker_item_layouts = [
         "Travel: Pyro Pete's Bar", 
         "Travel: Badass Crater Bar", 
         "Travel: Southern Raceway", 
-        "Travel: The Forge"
+        "Travel: Forge"
     ], "orientation": "lr", "cols": 10, "item_size": (48, 48) },
 
     {"name": "Hammerlock DLC Areas", "items": [
@@ -320,7 +320,7 @@ ut_tracker_item_layouts = [
         "Travel: Scylla's Grove", 
         "Travel: Ardorton Station", 
         "Travel: Candlerakk's Crag", 
-        "Travel: Terminus"
+        "Travel: HSSTerminus"
     ], "orientation": "lr", "cols": 10, "item_size": (48, 48) },
 
     {"name": "Tina DLC Areas", "items": [
