@@ -88,7 +88,7 @@ region_data_table: Dict[str, Borderlands2RegionData] = {
     "PyroPetesBar": Borderlands2RegionData("PyroPetesBar", 15, 18, "Travel: Pyro Pete's Bar", [], dlc_group="torgue"),
     "BadassCraterBar": Borderlands2RegionData("BadassCraterBar", 15, 15, "Travel: Badass Crater Bar", [], story_req_regions=["PyroPetesBar"], dlc_group="torgue"),
     "SouthernRaceway": Borderlands2RegionData("SouthernRaceway", 15, 19, "Travel: Southern Raceway", [], story_req_regions=["BadassCraterBar"], dlc_group="torgue"),
-    "Forge": Borderlands2RegionData("Forge", 15, 20, "Travel: The Forge", [], story_req_regions=["SouthernRaceway"], dlc_group="torgue"),
+    "Forge": Borderlands2RegionData("Forge", 15, 20, "Travel: Forge", [], story_req_regions=["SouthernRaceway"], dlc_group="torgue"),
 
     "Oasis": Borderlands2RegionData("Oasis", 15, 16, "Travel: Oasis", ["Wurmwater", "HaytersFolly", "LeviathansLair"], dlc_group="scarlett"),
     "Wurmwater": Borderlands2RegionData("Wurmwater", 15, 17, "Travel: Wurmwater", ["WashburneRefinery", "Rustyards", "MagnysLighthouse"], dlc_group="scarlett"),
